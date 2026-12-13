@@ -22,20 +22,20 @@ The waste is not a rounding error. Roughly a third of the food produced for peop
 
 ## The numbers
 
-From `tools/benchmark.py` over the bundled data (three shops, 60 SKUs, 113 replayed days, 84,703 units of demand, service level 95%):
+From `tools/benchmark.py` over the bundled data (three shops, 60 SKUs, 113 replayed days, 86,900 units of demand, service level 95%):
 
 | | Usual ordering | Shelfwise |
 |---|---|---|
-| Food binned | 738.7 kg | **364.8 kg** (−50.6%) |
-| Availability (fill rate) | 96.6% | 96.4% |
-| Rescued through markdown | — | 77.9 kg (₩800,248 of price kept) |
-| Donated to a food bank | — | 8.8 kg (22 meals) |
+| Food binned | 645.3 kg | **378.5 kg** (−41.3%) |
+| Availability (fill rate) | 96.6% | 96.3% |
+| Rescued through markdown | — | 85.7 kg (₩884,673 of price kept) |
+| Donated to a food bank | — | 27.5 kg (68 meals) |
 
-At the 90% service level: 309.8 kg binned against 644.0 kg at 95.2% availability — **51.9% less food in the bin**. At 97%: 398.4 kg against 792.3 kg. The trade-off is real and exposed rather than hidden: a shop that promises more availability has to hold more stock, and Shelfwise wastes less at every point on that curve.
+At the 90% service level: 329.1 kg binned against 523.7 kg at 95.1% availability — **37.2% less food in the bin**. At 97%: 418.4 kg against 718.1 kg. The trade-off is real and exposed rather than hidden: a shop that promises more availability has to hold more stock, and Shelfwise wastes less at every point on that curve.
 
-Avoiding and diverting that food keeps roughly **875 kg CO₂e** out of the air over those sixteen weeks (`docs/benchmark.md`).
+Avoiding and diverting that food keeps roughly **722 kg CO₂e** out of the air over those sixteen weeks (`docs/benchmark.md`).
 
-Per-product, the biggest wins are where waste is concentrated — one-day fresh lines. Fried-rice lunch boxes: 239.0 kg binned under usual ordering, 83.2 kg under Shelfwise, both at about 90% availability. A 30-day cheese stick is ordered almost identically by both, because the shelf life is not the risk.
+Per-product, the biggest wins are where waste is concentrated — one-day fresh lines. Fried-rice lunch box: 177.8 kg binned under usual ordering, 90.7 kg under Shelfwise. A 30-day cheese stick is ordered almost identically by both, because the shelf life is not the risk.
 
 ## Run it
 

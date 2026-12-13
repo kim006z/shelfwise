@@ -132,7 +132,10 @@ def weather(rng: random.Random) -> list[dict]:
         rain = 0.0
         if rng.random() < 0.19:
             rain = round(abs(rng.gauss(9, 7)), 1)
-        promo = rng.random() < 0.06 and d.weekday() in (3, 4, 5)
+        # Promotions fall on any weekday. Restricting them to Fri/Sat would
+        # make the promotion effect indistinguishable from the weekend effect —
+        # the regression would then read a 1.35x lift as 2.6x.
+        promo = rng.random() < 0.09
         out.append({"date": d.isoformat(), "tempC": round(temp, 1), "rainMm": rain, "promo": promo})
     return out
 
