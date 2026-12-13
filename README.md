@@ -26,16 +26,16 @@ From `tools/benchmark.py` over the bundled data (three shops, 60 SKUs, 113 repla
 
 | | Usual ordering | Shelfwise |
 |---|---|---|
-| Food binned | 951.7 kg | **505.6 kg** (−46.9%) |
-| Availability (fill rate) | 97.2% | 97.1% |
-| Rescued through markdown | — | 117.8 kg (₩1,201,258 of price kept) |
-| Donated to a food bank | — | 17.2 kg (42 meals) |
+| Food binned | 738.7 kg | **364.8 kg** (−50.6%) |
+| Availability (fill rate) | 96.6% | 96.4% |
+| Rescued through markdown | — | 77.9 kg (₩800,248 of price kept) |
+| Donated to a food bank | — | 8.8 kg (22 meals) |
 
-At the 90% service level: 420.1 kg binned against 817.4 kg at 96.0% availability — **48.6% less food in the bin**. At 97%: 566.9 kg against 1,028.2 kg. The trade-off is real and exposed rather than hidden: a shop that promises more availability has to hold more stock, and Shelfwise wastes less at every point on that curve.
+At the 90% service level: 309.8 kg binned against 644.0 kg at 95.2% availability — **51.9% less food in the bin**. At 97%: 398.4 kg against 792.3 kg. The trade-off is real and exposed rather than hidden: a shop that promises more availability has to hold more stock, and Shelfwise wastes less at every point on that curve.
 
-Avoiding and diverting that food keeps roughly **1,100 kg CO₂e** out of the air over those sixteen weeks (`docs/benchmark.md`).
+Avoiding and diverting that food keeps roughly **875 kg CO₂e** out of the air over those sixteen weeks (`docs/benchmark.md`).
 
-Per-product, the biggest wins are where waste is concentrated — one-day fresh lines. Bulgogi lunch boxes: 277 kg binned under usual ordering, 135 kg under Shelfwise, at the same 95% availability. A 30-day cheese stick is ordered almost identically by both, because the shelf life is not the risk.
+Per-product, the biggest wins are where waste is concentrated — one-day fresh lines. Fried-rice lunch boxes: 239.0 kg binned under usual ordering, 83.2 kg under Shelfwise, both at about 90% availability. A 30-day cheese stick is ordered almost identically by both, because the shelf life is not the risk.
 
 ## Run it
 
