@@ -13,6 +13,7 @@
 
   var S = window.Shelfwise;
   var LEVELS = [0.90, 0.95, 0.97];
+  var ASSET_VERSION = '20261214b';   // bump with the asset query string in index.html
 
   var state = {
     view: 'today',
@@ -63,9 +64,9 @@
 
   function load() {
     return Promise.all([
-      fetch('data/skus.json').then(function (r) { return r.json(); }),
-      fetch('data/history.json').then(function (r) { return r.json(); }),
-      fetch('data/benchmark.json').then(function (r) { return r.json(); })
+      fetch('data/skus.json?v=' + ASSET_VERSION).then(function (r) { return r.json(); }),
+      fetch('data/history.json?v=' + ASSET_VERSION).then(function (r) { return r.json(); }),
+      fetch('data/benchmark.json?v=' + ASSET_VERSION).then(function (r) { return r.json(); })
     ]).then(function (parts) {
       state.data = { skus: parts[0].skus, history: parts[1] };
       state.bench = parts[2];
