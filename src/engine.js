@@ -988,6 +988,14 @@ var Shelfwise = (function () {
       var f = forecastSeries(series, 2, { weather: weather, dow0: 0 });
       var factor = 1;
       var reasons = [];
+      var dowNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      var dowFactors = weekdayFactors(series, 6);
+      var dowToday = (weatherToday && weatherToday.date) ? new Date(weatherToday.date + 'T00:00:00Z').getUTCDay() : 0;
+      if (dowFactors[dowToday]) {
+        reasons.push(dowNames[dowToday] + ' runs ' + dowFactors[dowToday].toFixed(2) + '× this shelf');
+      }
+      if (sku.shelfLifeDays <= 1) reasons.push('one-day life: no safety buffer survives the night');
+      else if (sku.shelfLifeDays <= 3) reasons.push(sku.shelfLifeDays + '-day life caps the buffer');
       var baseTemp = mean(weather.slice(Math.max(0, day - 14), day).map(function (d) { return d.tempC; }));
       if (weatherToday && Math.abs(weatherToday.tempC - baseTemp) > 3) {
         var tempSensitivity = sku.category === 'Beverage' ? 0.012 : (sku.category === 'Hot snack' || sku.category === 'Ready meal' ? -0.008 : 0);
