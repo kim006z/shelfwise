@@ -17,7 +17,7 @@
     <nav class="tabs" role="tablist" aria-label="Views">
       <button role="tab" data-view="today" aria-selected="true">Today's order</button>
       <button role="tab" data-view="rescue" aria-selected="false">Rescue queue</button>
-      <button role="tab" data-view="backtest" aria-selected="false">42-day replay</button>
+      <button role="tab" data-view="backtest" aria-selected="false">16-week replay</button>
       <button role="tab" data-view="method" aria-selected="false">How it works</button>
     </nav>
   </div>
@@ -87,7 +87,7 @@
 
   <!-- ========================================================== BACKTEST -->
   <section id="view-backtest" role="tabpanel" hidden>
-    <p class="lede">Six weeks of trading, replayed twice: once the way the shop orders today, once with Shelfwise.</p>
+    <p class="lede">Sixteen weeks of trading, replayed twice: once the way the shop orders today, once with Shelfwise.</p>
     <p class="sub" id="backtest-sub">Both policies see exactly the same demand. The baseline is tuned per SKU to reach the planner's own fill rate, so the comparison is waste-for-waste at the same availability — not "serve fewer customers, waste less".</p>
 
     <div class="grid cols-4" id="backtest-stats"></div>
@@ -134,7 +134,7 @@
         <li><b>Croston</b> for the slow movers — forecast the size of an occurrence and the gap between occurrences separately, rather than pretending the zeros are demand.</li>
         <li><b>Seasonal naive</b> (same weekday last week) as the incumbent to beat. It is a strong baseline; a model that cannot beat it does not get used.</li>
       </ul>
-      <p>Model selection on a validation tail, not on the replay window, is what keeps the 42-day result honest.</p>
+      <p>Model selection on a validation tail, not on the replay window, is what keeps the replay honest.</p>
 
       <h2>2 · Order: how much, given that leftovers rot?</h2>
       <p>The order is a service-level quantile of forecast demand — <code>q = μ + z·safety·σ</code> — where the safety factor is scaled by how much of an unsold unit survives to tomorrow (a one-day lunch box keeps none of it, a 30-day cheese stick keeps almost all) and by how thin the margin is. Stock already on the shelf is subtracted first, batch by batch. A stability rule then pulls the order back toward the trailing weekly rate, because a plan that swings 40% a day is a plan the shop cannot execute — and the swing in the wrong direction is paid for in waste.</p>

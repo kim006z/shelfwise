@@ -18,11 +18,11 @@ The waste is not a rounding error. Roughly a third of the food produced for peop
 
 1. **Tomorrow's order, per SKU.** A seasonal Poisson regression (day of week, temperature, rain, promotion) competes with Holt-Winters, Croston and a seasonal baseline; the model that predicts best on a held-out quarter of that SKU's own history wins. The order is a service-level quantile of that forecast, scaled by how much of an unsold unit survives to tomorrow and by how thin the margin is, minus what is already on the shelf.
 2. **A rescue route for what still will not sell.** Late in the day, every batch with two days or less left gets a markdown ladder timed to the hours remaining, then the food-bank gate (a full day of shelf life at hand-over, cold chain held, packaging sealed, capacity and collection window checked), then return-to-supplier or compost. Refusals carry their reasons.
-3. **A measurement you can argue with.** Six weeks of trading replayed twice, on identical demand, with the baseline calibrated per SKU to the planner's own fill rate — so nobody wins by serving fewer customers.
+3. **A measurement you can argue with.** Sixteen weeks of trading replayed twice, on identical demand, with the baseline calibrated per SKU to the planner's own fill rate — so nobody wins by serving fewer customers.
 
 ## The numbers
 
-From `tools/benchmark.py` over the bundled data (three shops, 60 SKUs, 42 replayed days, 84,703 units of demand, service level 95%):
+From `tools/benchmark.py` over the bundled data (three shops, 60 SKUs, 113 replayed days, 84,703 units of demand, service level 95%):
 
 | | Usual ordering | Shelfwise |
 |---|---|---|
@@ -33,7 +33,7 @@ From `tools/benchmark.py` over the bundled data (three shops, 60 SKUs, 42 replay
 
 At the 90% service level: 420.1 kg binned against 817.4 kg at 96.0% availability — **48.6% less food in the bin**. At 97%: 566.9 kg against 1,028.2 kg. The trade-off is real and exposed rather than hidden: a shop that promises more availability has to hold more stock, and Shelfwise wastes less at every point on that curve.
 
-Avoiding and diverting that food keeps roughly **1,100 kg CO₂e** out of the air over those six weeks (`docs/benchmark.md`).
+Avoiding and diverting that food keeps roughly **1,100 kg CO₂e** out of the air over those sixteen weeks (`docs/benchmark.md`).
 
 Per-product, the biggest wins are where waste is concentrated — one-day fresh lines. Bulgogi lunch boxes: 277 kg binned under usual ordering, 135 kg under Shelfwise, at the same 95% availability. A 30-day cheese stick is ordered almost identically by both, because the shelf life is not the risk.
 
@@ -62,7 +62,7 @@ src/app.js              rendering, scenarios, charts (SVG, no chart library)
 src/style.css           one stylesheet
 data/skus.json          60 products across three shops
 data/history.json       141 days of demand, weather and promotions, seeded
-data/benchmark.json     the 42-day replay, precomputed (the browser never refits 40,000 models)
+data/benchmark.json     the 113-day replay, precomputed (the browser never refits 40,000 models)
 tests/test_core.js      97 tests, run against src/engine.js through QuickJS
 tests/test_data.py      dataset integrity and reproducibility
 tools/make_data.py      the demand generator

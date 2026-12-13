@@ -529,7 +529,7 @@ var Shelfwise = (function () {
       expectedShortage: round(Math.max(0, shortage), 2),
       expectedWasteUnits: round(Math.max(0, excess) * (1 - carry), 2),
       expectedWasteKg: round(Math.max(0, excess) * (1 - carry) * sku.unitKg, 3),
-      fillRate: round(needMu > 0 ? 1 - Math.max(0, shortage) / needMu : 1, 3),
+      fillRate: round(needMu > 0 ? clamp(1 - Math.max(0, shortage) / needMu, 0, 1) : 1, 3),
       criticalRatio: round(quantileRatio(sku), 3),
       carry: round(carry, 2),
       serviceLevel: serviceLevel
@@ -1001,6 +1001,7 @@ var Shelfwise = (function () {
       var plan = orderQuantity({ mu: mu, sd: f.sd * Math.sqrt(factor), sku: sku, onHand: input.onHand ? (input.onHand[sku.id] || 0) : 0 });
       orders.push({
         sku: sku,
+        onHand: round(input.onHand ? (input.onHand[sku.id] || 0) : 0, 1),
         forecast: round(mu, 1),
         sd: round(f.sd, 2),
         method: f.method,

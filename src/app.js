@@ -3,7 +3,7 @@
  * The page is a static file that reads three JSON files and the engine in
  * src/engine.js. There is no server, no build step and no network call after
  * the first load, so the live site is the same thing a judge can clone and
- * open. Everything that is slow (the 42-day replay, forty thousand model
+ * open. Everything that is slow (the 113-day replay, forty thousand model
  * refits) is precomputed by tools/benchmark.py into data/benchmark.json; what
  * happens in the browser is the part that must be interactive: tomorrow's
  * order, the scenarios that change it, and the rescue decision for each batch.
@@ -222,7 +222,7 @@
     var baselineRow = benchStore().totals;
 
     stats.appendChild(statCard('', 'Order value', won(cost), atRisk + ' products · ' + plan.orders.length + ' on the sheet'));
-    stats.appendChild(statCard('good', 'Binned at this shelf life', kg(baselineRow.binnedSmart),
+    stats.appendChild(statCard('good', 'Binned · Shelfwise', kg(baselineRow.binnedSmart),
       'last ' + state.bench.headline.days + ' days, this shop'));
     stats.appendChild(statCard('good', 'Usual ordering, same availability', kg(baselineRow.binnedBase),
       (baselineRow.cutPct * 100).toFixed(1) + '% more food thrown away'));
@@ -263,7 +263,7 @@
       var methodCell = el('td');
       methodCell.appendChild(el('span', 'chip' + (order.method === 'poisson-glm' ? ' green' : ''), shortMethod(order.method)));
       tr.appendChild(methodCell);
-      tr.appendChild(el('td', 'num', order.sku._onHand === undefined ? '' : order.sku._onHand));
+      tr.appendChild(el('td', 'num', String(order.onHand)));
       tr.appendChild(el('td', 'num', String(order.qty)));
       tr.appendChild(el('td', 'num', kg(order.expectedWasteKg)));
       tr.appendChild(el('td', 'num', pct(order.fillRate, 0)));
@@ -422,7 +422,7 @@
     stats.appendChild(statCard('', 'Markdown revenue kept', won(t.markdownRevenue),
       kg(t.rescuedKg) + ' rescued, ' + kg(t.donatedKg) + ' donated'));
 
-    $('#backtest-sub').textContent = 'Six weeks at ' + store.name + ' (' + store.type + '), ' + store.skus.length +
+    $('#backtest-sub').textContent = 'Sixteen weeks at ' + store.name + ' (' + store.type + '), ' + store.skus.length +
       ' products, ' + Math.round(t.demand).toLocaleString('en-US') + ' units of demand. The baseline is tuned per SKU to reach ' +
       pct(t.fillBase) + ' availability; Shelfwise reached ' + pct(t.fillSmart) + '.';
 
