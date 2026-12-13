@@ -13,7 +13,7 @@
 
   var S = window.Shelfwise;
   var LEVELS = [0.90, 0.95, 0.97];
-  var ASSET_VERSION = '20261214f';   // bump with the asset query string in index.html
+  var ASSET_VERSION = '20261214g';   // bump with the asset query string in index.html
 
   var state = {
     view: 'today',
@@ -501,10 +501,11 @@
       parts.push('<rect x="' + (x + slot * 0.1) + '" y="' + (H - padB - hBase) + '" width="' + barW + '" height="' + Math.max(0, hBase) + '" fill="#c9a06a" rx="1"/>');
       parts.push('<rect x="' + (x + slot * 0.1 + barW) + '" y="' + (H - padB - hSmart) + '" width="' + barW + '" height="' + Math.max(0, hSmart) + '" fill="#1f6b4a" rx="1"/>');
       if (i % 7 === 0) {
-        parts.push('<text x="' + (x + slot * 0.1) + '" y="' + (H - padB + 14) + '">' + d.date.slice(5) + '</text>');
+        var anchor = (i > daily.length - 8) ? ' text-anchor="end"' : '';
+        parts.push('<text x="' + (x + slot * 0.1) + '" y="' + (H - padB + 14) + '"' + anchor + '>' + d.date.slice(5) + '</text>');
       }
     });
-    parts.push('<text x="' + padL + '" y="' + (padT - 2) + '">kg per day</text>');
+    parts.push('<text x="4" y="12">kg/day</text>');
     svg.innerHTML = parts.join('');
   }
 
