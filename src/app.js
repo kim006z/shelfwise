@@ -13,7 +13,7 @@
 
   var S = window.Shelfwise;
   var LEVELS = [0.90, 0.95, 0.97];
-  var ASSET_VERSION = '20261214b';   // bump with the asset query string in index.html
+  var ASSET_VERSION = '20261214c';   // bump with the asset query string in index.html
 
   var state = {
     view: 'today',
@@ -225,10 +225,10 @@
     stats.appendChild(statCard('', 'Order value', won(cost), atRisk + ' products · ' + plan.orders.length + ' on the sheet'));
     stats.appendChild(statCard('good', 'Binned · Shelfwise', kg(baselineRow.binnedSmart),
       'last ' + state.bench.headline.days + ' days, this shop'));
-    stats.appendChild(statCard('good', 'Usual ordering, same availability', kg(baselineRow.binnedBase),
+    stats.appendChild(statCard('', 'Binned · usual ordering', kg(baselineRow.binnedBase),
       (baselineRow.cutPct * 100).toFixed(1) + '% more food thrown away'));
-    stats.appendChild(statCard('', 'Availability in the replay', pct(baselineRow.fillSmart),
-      'promised at ' + Math.round(LEVELS[state.levelIndex] * 100) + '% service level'));
+    stats.appendChild(statCard('', 'Availability', pct(baselineRow.fillSmart),
+      'planned at ' + Math.round(LEVELS[state.levelIndex] * 100) + '% service level'));
 
     $('#plan-date').textContent = 'Planning ' + dateLabel(plan.date) +
       (plan.weather ? ' · ' + (plan.weather.tempC).toFixed(1) + ' °C' + (plan.weather.rainMm ? ', wet' : '') : '');
@@ -417,7 +417,7 @@
     stats.appendChild(statCard('good', 'Binned · Shelfwise', kg(t.binnedSmart),
       'over ' + level.window.days + ' days, ' + store.skus.length + ' products'));
     stats.appendChild(statCard('', 'Binned · usual ordering', kg(t.binnedBase),
-      'tuned to the same availability'));
+      'calibrated to the same availability'));
     stats.appendChild(statCard('good', 'Difference', pct(t.cutPct, 1),
       'less food thrown away at ' + pct(t.fillSmart) + ' availability'));
     stats.appendChild(statCard('', 'Markdown revenue kept', won(t.markdownRevenue),
