@@ -13,7 +13,7 @@
 
   var S = window.Shelfwise;
   var LEVELS = [0.90, 0.95, 0.97];
-  var ASSET_VERSION = '20261214e';   // bump with the asset query string in index.html
+  var ASSET_VERSION = '20261214f';   // bump with the asset query string in index.html
 
   var state = {
     view: 'today',
@@ -349,7 +349,8 @@
     stats.appendChild(statCard('warn', 'Expiring within 48 h', kg(totalKg),
       items.length + ' products · ' + atRiskUnits + ' units expected to be left over'));
     stats.appendChild(statCard('good', 'Recoverable through markdown', won(recoverable), 'at the ladder prices below'));
-    stats.appendChild(statCard('', 'Eligible for the food bank', kg(donateKg), donateKg > 0 ? Math.floor(donateKg / 0.4) + ' meals' : 'cold chain or shelf life says no'));
+    stats.appendChild(statCard('', 'Eligible for the food bank', kg(donateKg),
+      donateKg >= 0.4 ? Math.floor(donateKg / 0.4) + ' meals' : 'cold chain or shelf life says no'));
 
     var list = $('#rescue-list');
     list.innerHTML = '';
@@ -386,11 +387,11 @@
       else if (item.verdict.eligible) headline = 'Food bank: yes, ' + kg(item.verdict.kg) + ' tonight';
       else headline = 'Food bank: no, markdown only';
       verdict.appendChild(el('b', null, headline));
-      if (item.residual >= 1 && !item.verdict.eligible) {
+      if (item.odds.pSellOut <= 0.6 && item.residual >= 1 && !item.verdict.eligible) {
         var ul = el('ul');
         item.verdict.reasons.slice(0, 3).forEach(function (r) { ul.appendChild(el('li', null, r)); });
         verdict.appendChild(ul);
-      } else if (item.residual >= 1) {
+      } else if (item.odds.pSellOut <= 0.6 && item.residual >= 1) {
         verdict.appendChild(el('p', 'reason', Math.round(item.residual) + ' units can go on tonight’s collection.'));
       }
       right.appendChild(verdict);
