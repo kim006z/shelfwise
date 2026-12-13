@@ -13,7 +13,7 @@
 
   var S = window.Shelfwise;
   var LEVELS = [0.90, 0.95, 0.97];
-  var ASSET_VERSION = '20261214c';   // bump with the asset query string in index.html
+  var ASSET_VERSION = '20261214d';   // bump with the asset query string in index.html
 
   var state = {
     view: 'today',
@@ -319,14 +319,16 @@
         units: units, hoursLeft: hoursLeft, hoursToExpiry: Math.max(4, daysLeft * 12 + hoursLeft),
         price: sku.price, demandPerHour: demandPerHour
       });
+      var residual = Math.max(0, Math.round(units - ladder.unitsCovered));
       var verdict = S.donationCheck({
         sku: sku,
-        batch: { units: Math.round(ladder.leftoverUnits), daysLeft: daysLeft, tempC: sku.storage === 'chilled' ? 4 : 20, sealed: true },
+        batch: { units: residual, daysLeft: daysLeft, tempC: sku.storage === 'chilled' ? 4 : 20, sealed: true },
         centre: { capacityKg: 40, collectsAt: 18 },
-        kg: ladder.leftoverUnits * sku.unitKg
+        kg: residual * sku.unitKg
       });
       items.push({
-        sku: sku, units: units, kg: units * sku.unitKg, ladder: ladder, verdict: verdict, daysLeft: daysLeft
+        sku: sku, units: units, kg: units * sku.unitKg, ladder: ladder, verdict: verdict,
+        residual: residual, daysLeft: daysLeft
       });
     });
     return items.sort(function (a, b) { return b.kg - a.kg; });
@@ -336,7 +338,7 @@
     var items = rescueItems();
     var totalKg = items.reduce(function (a, i) { return a + i.kg; }, 0);
     var recoverable = items.reduce(function (a, i) { return a + i.ladder.revenue; }, 0);
-    var donateKg = items.reduce(function (a, i) { return a + (i.verdict.eligible ? i.verdict.kg : 0); }, 0);
+    var donateKg = items.reduce(function (a, i) { return a + (i.verdict.eligible && i.residual > 0 ? i.verdict.kg : 0); }, 0);
 
     var stats = $('#rescue-stats');
     stats.innerHTML = '';
@@ -354,7 +356,7 @@
       var h4 = el('h4', null, item.sku.name);
       head.appendChild(h4);
       head.appendChild(el('span', 'chip' + (item.daysLeft >= 1 ? ' amber' : ' red'),
-        item.daysLeft >= 1 ? item.daysLeft + ' day left' : 'last hours'));
+        item.daysLeft >= 1 ? item.daysLeft + (item.daysLeft === 1 ? ' day left' : ' days left') : 'last hours'));
       head.appendChild(el('span', 'chip', item.units + ' units · ' + kg(item.kg)));
       left.appendChild(head);
       left.appendChild(el('p', 'reason', item.sku.id + ' · ' + item.sku.category + ' · cost ' + won(item.sku.cost) + ' · shelf price ' + won(item.sku.price)));
@@ -371,13 +373,17 @@
 
       var right = el('div');
       var verdict = el('div', 'verdict' + (item.verdict.eligible ? '' : ' no'));
-      verdict.appendChild(el('b', null, item.verdict.eligible ? 'Food bank: yes' : 'Food bank: no, ' + routeLabel(item)));
-      if (!item.verdict.eligible) {
+      var headline;
+      if (item.residual < 1) headline = 'Nothing left over — the ladder clears it';
+      else if (item.verdict.eligible) headline = 'Food bank: yes, ' + kg(item.verdict.kg) + ' tonight';
+      else headline = 'Food bank: no';
+      verdict.appendChild(el('b', null, headline));
+      if (item.residual >= 1 && !item.verdict.eligible) {
         var ul = el('ul');
         item.verdict.reasons.slice(0, 3).forEach(function (r) { ul.appendChild(el('li', null, r)); });
         verdict.appendChild(ul);
-      } else {
-        verdict.appendChild(el('p', 'reason', kg(item.verdict.kg) + ' can go on tonight’s collection.'));
+      } else if (item.residual >= 1) {
+        verdict.appendChild(el('p', 'reason', Math.round(item.residual) + ' units can go on tonight’s collection.'));
       }
       right.appendChild(verdict);
       var fill = el('p', 'reason', 'Markdown recovers ' + pct(item.ladder.recoveryRate, 0) + ' of full price; ' +
@@ -391,10 +397,10 @@
 
     var manifestBody = $('#manifest-table tbody');
     manifestBody.innerHTML = '';
-    items.filter(function (i) { return i.verdict.eligible; }).forEach(function (i) {
+    items.filter(function (i) { return i.verdict.eligible && i.residual > 0; }).forEach(function (i) {
       var tr = el('tr');
       tr.appendChild(el('td', null, i.sku.name + ' (' + i.sku.id + ')'));
-      tr.appendChild(el('td', 'num', String(Math.round(i.ladder.leftoverUnits))));
+      tr.appendChild(el('td', 'num', String(i.residual)));
       tr.appendChild(el('td', 'num', kg(i.verdict.kg)));
       tr.appendChild(el('td', null, i.sku.storage));
       tr.appendChild(el('td', null, 'tomorrow, before 18:00'));
