@@ -13,7 +13,7 @@
 
   var S = window.Shelfwise;
   var LEVELS = [0.90, 0.95, 0.97];
-  var ASSET_VERSION = '20261214g';   // bump with the asset query string in index.html
+  var ASSET_VERSION = '20261214h';   // bump with the asset query string in index.html
 
   var state = {
     view: 'today',
