@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelfwise — order what sells, rescue what doesn't</title>
+<meta name="description" content="Shelfwise turns a small shop's 141 days of sales into tomorrow's order, and gives the food that will not sell a markdown, a food bank, or a bin — in that order.">
+<link rel="stylesheet" href="src/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f6b4a'/%3E%3Cpath d='M8 22h16M8 16h16M8 10h9' stroke='%23f6f3ec' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Shelfwise<span class="dot">.</span></div>
+    <div class="brand-sub">food waste, decided before the bin</div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" data-view="today" aria-selected="true">Today's order</button>
+      <button role="tab" data-view="rescue" aria-selected="false">Rescue queue</button>
+      <button role="tab" data-view="backtest" aria-selected="false">42-day replay</button>
+      <button role="tab" data-view="method" aria-selected="false">How it works</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="controls">
+    <label class="control">Shop
+      <select id="store-select"></select>
+    </label>
+    <label class="control">Service level
+      <input id="level-range" type="range" min="0" max="2" step="1" value="1" aria-label="Service level">
+      <span class="value" id="level-value">95%</span>
+    </label>
+    <label class="switch control"><input type="checkbox" id="promo-toggle"> Promotion tomorrow</label>
+    <label class="switch control"><input type="checkbox" id="rain-toggle"> Wet weather tomorrow</label>
+    <span class="control" id="plan-date" style="margin-left:auto"></span>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============================================================ TODAY -->
+  <section id="view-today" role="tabpanel">
+    <p class="lede" id="today-lede">Tomorrow's order, per SKU, with the reason written next to the number.</p>
+    <p class="sub" id="today-sub">The forecast reads the last 141 days for this shop — day of week, temperature, rain and promotions — then the order is sized so the shelf stays stocked without the stock going off.</p>
+
+    <div class="grid cols-4" id="today-stats"></div>
+
+    <h2>Order sheet <span class="chip" id="method-chips"></span></h2>
+    <div class="card" style="padding:6px 10px 10px">
+      <table id="order-table">
+        <thead>
+          <tr>
+            <th>Product</th><th>Forecast</th><th>Method</th><th class="num">On shelf</th>
+            <th class="num">Order</th><th class="num">Expected waste</th><th class="num">Fill</th><th>Why this number</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+
+    <p class="sub no-print" style="margin-top:12px">Click a row for the forecast behind it, the weekday profile it learned and the arithmetic of the order.</p>
+  </section>
+
+  <!-- ============================================================ RESCUE -->
+  <section id="view-rescue" role="tabpanel" hidden>
+    <p class="lede">Everything on the shelf that will not sell before it goes off — with a way out for each batch.</p>
+    <p class="sub">First a markdown ladder timed to the hours left. Then, if the shop still cannot sell it, the food bank — if it passes the safety gate. Only then the bin. The verdict says why, so the shop can argue with it.</p>
+
+    <div class="grid cols-3" id="rescue-stats"></div>
+
+    <div id="rescue-list" class="grid" style="margin-top:18px"></div>
+
+    <div class="card no-print" style="margin-top:18px">
+      <b>Food-bank manifest</b>
+      <p class="sub" style="margin:6px 0 12px">Everything that passed the gate, ready to hand to the collection van — product, kilograms, and the shelf life left at hand-over.</p>
+      <button class="chip blue" id="print-manifest" style="font-size:13px;padding:7px 14px;cursor:pointer">Print the manifest</button>
+    </div>
+
+    <div id="manifest" hidden>
+      <h2>Donation manifest</h2>
+      <table id="manifest-table"><thead><tr><th>Product</th><th class="num">Units</th><th class="num">kg</th><th>Storage</th><th>Best before</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <!-- ========================================================== BACKTEST -->
+  <section id="view-backtest" role="tabpanel" hidden>
+    <p class="lede">Six weeks of trading, replayed twice: once the way the shop orders today, once with Shelfwise.</p>
+    <p class="sub" id="backtest-sub">Both policies see exactly the same demand. The baseline is tuned per SKU to reach the planner's own fill rate, so the comparison is waste-for-waste at the same availability — not "serve fewer customers, waste less".</p>
+
+    <div class="grid cols-4" id="backtest-stats"></div>
+
+    <h2>What went in the bin, day by day</h2>
+    <div class="card">
+      <svg id="waste-chart" class="chart" viewBox="0 0 900 240" role="img" aria-label="Daily kilograms binned, planner versus baseline"></svg>
+      <div class="legend">
+        <span><i style="background:#1f6b4a"></i>Shelfwise</span>
+        <span><i style="background:#c9a06a"></i>Same shop, usual ordering (tuned to the same availability)</span>
+      </div>
+    </div>
+
+    <h2>Where the difference comes from</h2>
+    <div class="card" style="padding:6px 10px 10px">
+      <table id="sku-table">
+        <thead><tr>
+          <th>Product</th><th>Shelf life</th><th class="num">Demand</th>
+          <th class="num">Binned · usual</th><th class="num">Binned · Shelfwise</th>
+          <th class="num">Rescued</th><th class="num">Fill</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h2>The trade-off, honestly</h2>
+    <div class="card">
+      <div class="grid cols-3" id="frontier"></div>
+      <p class="sub" style="margin:14px 0 0">A shop that wants 97% availability throws away more than one that accepts 90%. Shelfwise makes that choice explicit and then wastes less at every point on it. Slide the service level above to move along the curve.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ METHOD -->
+  <section id="view-method" role="tabpanel" hidden>
+    <div class="prose">
+      <p class="lede">Four decisions, one of them made forty thousand times.</p>
+      <p class="sub">Shelfwise is a static site with a single JavaScript engine and no server, so what a judge runs is what a shopkeeper would run. Nothing here calls a language model: every number is reproducible from the data in the repository.</p>
+
+      <h2>1 · Forecast: what will this shelf sell tomorrow?</h2>
+      <p>Each SKU gets three candidate models and keeps the one that predicts best on a held-out quarter of its own history:</p>
+      <ul>
+        <li><b>A seasonal Poisson regression</b> (log link, fitted by iteratively reweighted least squares): day-of-week effects, a temperature coefficient, a rain term and a promotion term. Eleven parameters, overdispersion estimated from the Pearson statistic and carried into the interval. This is the model that knows <i>why</i> demand moves.</li>
+        <li><b>Holt-Winters</b> with a damped trend and multiplicative weekly seasonality, for SKUs whose pattern the regression cannot see.</li>
+        <li><b>Croston</b> for the slow movers — forecast the size of an occurrence and the gap between occurrences separately, rather than pretending the zeros are demand.</li>
+        <li><b>Seasonal naive</b> (same weekday last week) as the incumbent to beat. It is a strong baseline; a model that cannot beat it does not get used.</li>
+      </ul>
+      <p>Model selection on a validation tail, not on the replay window, is what keeps the 42-day result honest.</p>
+
+      <h2>2 · Order: how much, given that leftovers rot?</h2>
+      <p>The order is a service-level quantile of forecast demand — <code>q = μ + z·safety·σ</code> — where the safety factor is scaled by how much of an unsold unit survives to tomorrow (a one-day lunch box keeps none of it, a 30-day cheese stick keeps almost all) and by how thin the margin is. Stock already on the shelf is subtracted first, batch by batch. A stability rule then pulls the order back toward the trailing weekly rate, because a plan that swings 40% a day is a plan the shop cannot execute — and the swing in the wrong direction is paid for in waste.</p>
+
+      <h2>3 · Rescue: what happens to the rest?</h2>
+      <p>Inventory is simulated first-expired-first-out, batch by batch, with each batch carrying the day it stops being sellable. Late in the trading day, every batch with two days or less left goes through:</p>
+      <ol>
+        <li><b>A markdown ladder</b> timed to the hours the shop has left, using a category price elasticity and the traffic actually left in the day.</li>
+        <li><b>A donation gate</b> with real rules — a full day of shelf life at hand-over, cold chain held, packaging sealed, not past the use-by date, receiving centre has capacity and collects in time. A refusal returns its reasons.</li>
+        <li><b>Return or compost</b> for what is left, so the bin is the last resort rather than the default.</li>
+      </ol>
+
+      <h2>4 · Measure: did it work?</h2>
+      <p>Every replay reports kilograms binned, kilograms marked down, kilograms donated, meals, revenue recovered and the fill rate. The baseline is calibrated per SKU to the planner's own fill rate before the waste figures are compared.</p>
+      <p id="method-numbers"></p>
+
+      <h2>What this is not</h2>
+      <ul>
+        <li>The sales history is synthetic, generated by <code>tools/make_data.py</code> from a published-shape demand model. The <i>method</i> is measured honestly against that demand; the absolute tonnes are a demonstration, not a claim about a specific shop.</li>
+        <li>Elasticity and salvage values are category constants, not fitted to a specific chain's price tests.</li>
+        <li>No POS integration yet. The import format is a CSV of date, SKU, units — a shop's export drops straight in.</li>
+      </ul>
+
+      <h2>Next</h2>
+      <p>Real POS and cold-chain sensor feeds; per-store elasticity learned from markdown history; a supplier-side view of the same forecast, so the van stops bringing what the shelf will not sell; and a food-bank matching layer that routes a shop's surplus to the nearest kitchen that can take it tonight.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>Shelfwise · built by Junghyun Kim for Arbiter Hacks V1 (Theme: Rethinking Waste)</span>
+    <a href="https://github.com/kim006z/shelfwise">Source</a>
+    <a href="https://github.com/kim006z/shelfwise/blob/main/docs/benchmark.md">Numbers behind every chart</a>
+    <span id="footer-build"></span>
+  </div>
+</footer>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="panel" id="drawer-panel"></div>
+</div>
+
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
