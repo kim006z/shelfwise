@@ -8,92 +8,92 @@ Every figure below is produced from `data/skus.json` and `data/history.json` by 
 
 | | Usual ordering | Shelfwise |
 |---|---|---|
-| Food binned | 951.7 kg | 505.6 kg |
-| Availability | 97.2% | 97.1% |
-| Difference | | **46.9% less binned** |
+| Food binned | 738.7 kg | 364.8 kg |
+| Availability | 96.6% | 96.4% |
+| Difference | | **50.6% less binned** |
 
-Rescued through markdown: 117.8 kg; donated: 17.2 kg (42 meals); markdown revenue kept: 1,201,258 KRW; avoided CO2e: 1,104 kg.
+Rescued through markdown: 77.9 kg; donated: 8.8 kg (22 meals); markdown revenue kept: 800,248 KRW; avoided CO2e: 875 kg.
 
 ## Service levels
 
 | Service level | Binned · Shelfwise | Binned · usual | Difference | Availability |
 |---|---|---|---|---|
-| 90% | 420.1 kg | 817.4 kg | 48.6% | 96.0% vs 96.3% |
-| 95% | 505.6 kg | 951.7 kg | 46.9% | 97.1% vs 97.2% |
-| 97% | 566.9 kg | 1028.2 kg | 44.9% | 97.5% vs 97.6% |
+| 90% | 309.8 kg | 644.0 kg | 51.9% | 95.2% vs 95.6% |
+| 95% | 364.8 kg | 738.7 kg | 50.6% | 96.4% vs 96.6% |
+| 97% | 398.4 kg | 792.3 kg | 49.7% | 97.0% vs 97.2% |
 
 ## Per shop (service level 95%)
 
 | Shop | Products | Demand | Binned · usual | Binned · Shelfwise | Difference | Rescued | Donated | Fill |
 |---|---|---|---|---|---|---|---|---|
-| Haneul 24 (Convenience store) | 20 | 33,498 | 738.1 kg | 386.6 kg | 47.6% | 100.3 kg | 4.0 kg | 97.2% |
-| Miro Café (Campus café) | 20 | 25,695 | 118.1 kg | 61.2 kg | 48.2% | 14.2 kg | 2.2 kg | 96.6% |
-| Bom Bakery (Neighbourhood bakery) | 20 | 25,510 | 95.6 kg | 57.8 kg | 39.5% | 20.4 kg | 11.0 kg | 97.3% |
+| Haneul 24 (Convenience store) | 20 | 33,498 | 533.7 kg | 254.5 kg | 52.3% | 67.8 kg | 3.7 kg | 96.0% |
+| Miro Café (Campus café) | 20 | 25,695 | 122.5 kg | 49.5 kg | 59.6% | 8.1 kg | 0.0 kg | 96.6% |
+| Bom Bakery (Neighbourhood bakery) | 20 | 25,510 | 82.6 kg | 60.8 kg | 26.4% | 10.8 kg | 5.1 kg | 96.8% |
 
 ## Every product (service level 95%)
 
 | ID | Product | Shelf life | Demand | Binned · usual | Binned · Shelfwise | Rescued | Fill |
 |---|---|---|---|---|---|---|---|
-| A03 | Bulgogi lunch box | 1 d | 1770 | 277.02 kg | 135.28 kg | 36.10 kg | 95.2% |
-| A04 | Fried-rice lunch box | 1 d | 1443 | 239.04 kg | 124.92 kg | 35.64 kg | 92.9% |
-| A02 | Tuna-mayo gimbap | 1 d | 2564 | 100.32 kg | 57.24 kg | 12.36 kg | 95.2% |
-| A01 | Kimchi triangle gimbap | 1 d | 2991 | 92.40 kg | 50.82 kg | 9.13 kg | 95.5% |
-| C10 | Fresh cream cake | 2 d | 381 | 29.90 kg | 26.00 kg | 11.70 kg | 93.4% |
-| B01 | Club sandwich | 2 d | 1686 | 21.12 kg | 8.36 kg | 2.42 kg | 96.2% |
-| B09 | Caesar salad bowl | 2 d | 1047 | 20.44 kg | 11.20 kg | 3.08 kg | 96.1% |
-| B15 | Fruit cup | 2 d | 975 | 20.00 kg | 14.25 kg | 1.25 kg | 98.8% |
-| B14 | Ham & egg baguette | 2 d | 1374 | 19.74 kg | 9.24 kg | 2.10 kg | 96.2% |
-| B02 | Bagel + cream cheese | 2 d | 1842 | 14.30 kg | 3.90 kg | 3.12 kg | 96.1% |
-| C19 | Cinnamon roll | 2 d | 1430 | 10.90 kg | 4.10 kg | 1.10 kg | 98.3% |
-| C03 | Baguette | 2 d | 2021 | 10.25 kg | 3.00 kg | 0.25 kg | 96.5% |
-| C16 | Egg salad sandwich | 2 d | 1265 | 9.00 kg | 8.28 kg | 1.62 kg | 97.4% |
-| C07 | Red-bean bun | 2 d | 1675 | 8.80 kg | 2.86 kg | 2.64 kg | 98.2% |
-| C05 | Pain au chocolat | 2 d | 2025 | 8.19 kg | 3.06 kg | 0.72 kg | 98.5% |
-| A07 | Chicken caesar salad | 2 d | 1068 | 7.92 kg | 6.24 kg | 0.24 kg | 97.4% |
-| B19 | Chicken wrap | 2 d | 1037 | 7.92 kg | 7.20 kg | 1.20 kg | 93.7% |
-| B03 | Butter croissant | 2 d | 2212 | 6.56 kg | 2.80 kg | 0.64 kg | 95.8% |
-| A05 | Egg sandwich | 2 d | 2198 | 6.08 kg | 3.36 kg | 5.60 kg | 99.0% |
-| C18 | Bagel (plain) | 2 d | 1676 | 5.88 kg | 4.92 kg | 1.32 kg | 96.8% |
-| B20 | Rice porridge cup | 3 d | 741 | 5.70 kg | 3.00 kg | 0.30 kg | 95.4% |
-| A09 | Baked hotdog | 2 d | 1664 | 5.60 kg | 3.36 kg | 0.84 kg | 97.8% |
-| A08 | Pizza slice | 2 d | 1255 | 5.07 kg | 3.38 kg | 0.26 kg | 97.4% |
-| A06 | Ham & cheese sandwich | 2 d | 1808 | 4.42 kg | 2.04 kg | 0.17 kg | 99.0% |
-| C04 | Croissant (plain) | 2 d | 3034 | 4.00 kg | 1.52 kg | 0.16 kg | 98.2% |
-| C02 | Whole-wheat loaf | 3 d | 925 | 3.04 kg | 0.76 kg | 0.00 kg | 97.6% |
-| C06 | Cream bun | 2 d | 1889 | 2.40 kg | 2.20 kg | 0.70 kg | 96.8% |
-| C01 | Milk bread loaf | 3 d | 1604 | 2.10 kg | 0.00 kg | 0.00 kg | 97.0% |
-| C17 | Fruit jam roll | 3 d | 741 | 1.10 kg | 1.10 kg | 0.22 kg | 96.6% |
-| B08 | Yogurt granola cup | 3 d | 1216 | 0.60 kg | 0.20 kg | 0.00 kg | 96.0% |
-| B18 | Egg tart | 3 d | 1353 | 0.56 kg | 0.07 kg | 0.00 kg | 96.8% |
-| B04 | Blueberry muffin | 3 d | 1495 | 0.40 kg | 0.40 kg | 0.00 kg | 97.9% |
-| B11 | Fresh orange juice 350 ml | 4 d | 1614 | 0.38 kg | 0.00 kg | 0.00 kg | 96.7% |
-| B05 | Cream cheese bun | 3 d | 1105 | 0.22 kg | 0.55 kg | 0.11 kg | 97.3% |
-| A10 | Croissant | 3 d | 1335 | 0.21 kg | 0.00 kg | 0.00 kg | 98.0% |
-| B07 | Seasonal fruit cake | 4 d | 589 | 0.16 kg | 0.00 kg | 0.00 kg | 95.8% |
+| A04 | Fried-rice lunch box | 1 d | 1443 | 239.04 kg | 83.16 kg | 26.28 kg | 90.0% |
+| A03 | Bulgogi lunch box | 1 d | 1770 | 161.50 kg | 88.92 kg | 23.94 kg | 91.3% |
+| A01 | Kimchi triangle gimbap | 1 d | 2991 | 56.98 kg | 33.11 kg | 4.84 kg | 92.0% |
+| A02 | Tuna-mayo gimbap | 1 d | 2564 | 53.88 kg | 38.76 kg | 7.08 kg | 91.6% |
+| C10 | Fresh cream cake | 2 d | 381 | 29.90 kg | 36.40 kg | 4.55 kg | 94.5% |
+| B09 | Caesar salad bowl | 2 d | 1047 | 20.44 kg | 9.24 kg | 1.96 kg | 96.7% |
+| B01 | Club sandwich | 2 d | 1686 | 19.80 kg | 5.72 kg | 1.98 kg | 95.5% |
+| B14 | Ham & egg baguette | 2 d | 1374 | 19.74 kg | 7.77 kg | 1.47 kg | 96.3% |
+| B15 | Fruit cup | 2 d | 975 | 18.50 kg | 11.25 kg | 1.25 kg | 97.7% |
+| B02 | Bagel + cream cheese | 2 d | 1842 | 14.30 kg | 3.12 kg | 0.65 kg | 95.8% |
+| B19 | Chicken wrap | 2 d | 1037 | 13.68 kg | 6.24 kg | 0.24 kg | 95.3% |
+| C19 | Cinnamon roll | 2 d | 1430 | 10.90 kg | 3.00 kg | 0.60 kg | 98.0% |
+| C16 | Egg salad sandwich | 2 d | 1265 | 9.00 kg | 6.66 kg | 1.08 kg | 96.6% |
+| B20 | Rice porridge cup | 3 d | 741 | 8.70 kg | 3.30 kg | 0.30 kg | 95.7% |
+| C05 | Pain au chocolat | 2 d | 2025 | 8.19 kg | 2.52 kg | 0.54 kg | 98.5% |
+| A07 | Chicken caesar salad | 2 d | 1068 | 6.24 kg | 3.36 kg | 0.48 kg | 95.9% |
+| C07 | Red-bean bun | 2 d | 1675 | 5.28 kg | 2.20 kg | 2.53 kg | 96.9% |
+| C03 | Baguette | 2 d | 2021 | 5.00 kg | 1.25 kg | 0.25 kg | 95.2% |
+| A08 | Pizza slice | 2 d | 1255 | 4.94 kg | 2.73 kg | 0.13 kg | 96.6% |
+| C18 | Bagel (plain) | 2 d | 1676 | 4.92 kg | 3.60 kg | 0.72 kg | 95.6% |
+| A09 | Baked hotdog | 2 d | 1664 | 4.90 kg | 1.96 kg | 0.42 kg | 97.3% |
+| A05 | Egg sandwich | 2 d | 2198 | 4.64 kg | 1.60 kg | 4.48 kg | 98.5% |
+| B03 | Butter croissant | 2 d | 2212 | 4.56 kg | 1.84 kg | 0.24 kg | 95.6% |
+| C02 | Whole-wheat loaf | 3 d | 925 | 3.04 kg | 1.14 kg | 0.00 kg | 98.0% |
+| C04 | Croissant (plain) | 2 d | 3034 | 2.24 kg | 0.80 kg | 0.08 kg | 97.1% |
+| B08 | Yogurt granola cup | 3 d | 1216 | 1.40 kg | 0.00 kg | 0.00 kg | 96.5% |
+| C01 | Milk bread loaf | 3 d | 1604 | 1.40 kg | 0.00 kg | 0.00 kg | 96.5% |
+| A06 | Ham & cheese sandwich | 2 d | 1808 | 1.36 kg | 0.85 kg | 0.17 kg | 97.6% |
+| C06 | Cream bun | 2 d | 1889 | 1.30 kg | 1.70 kg | 0.20 kg | 95.7% |
+| C17 | Fruit jam roll | 3 d | 741 | 1.10 kg | 1.54 kg | 0.22 kg | 95.5% |
+| B04 | Blueberry muffin | 3 d | 1495 | 0.40 kg | 0.30 kg | 0.00 kg | 97.9% |
+| B11 | Fresh orange juice 350 ml | 4 d | 1614 | 0.38 kg | 0.00 kg | 0.00 kg | 97.1% |
+| B18 | Egg tart | 3 d | 1353 | 0.35 kg | 0.00 kg | 0.00 kg | 95.6% |
+| C09 | Sandwich loaf cake | 4 d | 830 | 0.30 kg | 0.00 kg | 0.00 kg | 95.4% |
+| B05 | Cream cheese bun | 3 d | 1105 | 0.22 kg | 0.44 kg | 0.00 kg | 96.9% |
+| A10 | Croissant | 3 d | 1335 | 0.21 kg | 0.00 kg | 0.00 kg | 98.1% |
 | A11 | Banana milk 240 ml | 7 d | 1957 | 0.00 kg | 0.00 kg | 0.00 kg | 99.9% |
-| A12 | White milk 900 ml | 10 d | 885 | 0.00 kg | 0.00 kg | 0.00 kg | 98.3% |
-| A13 | Plain yogurt 85 g | 14 d | 1137 | 0.00 kg | 0.00 kg | 0.00 kg | 97.6% |
-| A14 | Pudding cup | 7 d | 827 | 0.00 kg | 0.00 kg | 0.00 kg | 95.2% |
-| A15 | Tofu pack 300 g | 10 d | 765 | 0.00 kg | 0.00 kg | 0.00 kg | 97.4% |
-| A16 | Iced Americano cup | 5 d | 2142 | 0.00 kg | 0.00 kg | 0.00 kg | 98.5% |
-| A17 | Energy drink 250 ml | 180 d | 1534 | 0.00 kg | 0.00 kg | 0.00 kg | 98.4% |
-| A18 | Single banana | 4 d | 1901 | 0.00 kg | 0.00 kg | 0.00 kg | 97.4% |
-| A19 | Cheese stick | 30 d | 2615 | 0.00 kg | 0.00 kg | 0.00 kg | 97.7% |
-| A20 | Boiled egg | 7 d | 1639 | 0.00 kg | 0.00 kg | 0.00 kg | 97.1% |
-| B06 | Chocolate brownie | 5 d | 954 | 0.00 kg | 0.00 kg | 0.00 kg | 96.8% |
-| B10 | Tomato soup 350 ml | 5 d | 866 | 0.00 kg | 0.00 kg | 0.00 kg | 95.7% |
-| B12 | Cold brew bottle | 7 d | 2071 | 0.00 kg | 0.00 kg | 0.00 kg | 97.7% |
-| B13 | Oat milk 1 L | 14 d | 536 | 0.00 kg | 0.00 kg | 0.00 kg | 96.3% |
-| B16 | Cookie (2 pc) | 14 d | 1784 | 0.00 kg | 0.00 kg | 0.00 kg | 97.9% |
-| B17 | Matcha latte bottle | 7 d | 1198 | 0.00 kg | 0.00 kg | 0.00 kg | 97.8% |
-| C08 | Castella 500 g | 5 d | 586 | 0.00 kg | 0.00 kg | 0.00 kg | 96.2% |
-| C09 | Sandwich loaf cake | 4 d | 830 | 0.00 kg | 0.00 kg | 0.00 kg | 94.2% |
-| C11 | Cheese tart | 3 d | 1383 | 0.00 kg | 0.00 kg | 0.00 kg | 97.9% |
+| A12 | White milk 900 ml | 10 d | 885 | 0.00 kg | 0.00 kg | 0.00 kg | 98.1% |
+| A13 | Plain yogurt 85 g | 14 d | 1137 | 0.00 kg | 0.00 kg | 0.00 kg | 97.9% |
+| A14 | Pudding cup | 7 d | 827 | 0.00 kg | 0.00 kg | 0.00 kg | 95.5% |
+| A15 | Tofu pack 300 g | 10 d | 765 | 0.00 kg | 0.00 kg | 0.00 kg | 98.4% |
+| A16 | Iced Americano cup | 5 d | 2142 | 0.00 kg | 0.00 kg | 0.00 kg | 98.0% |
+| A17 | Energy drink 250 ml | 180 d | 1534 | 0.00 kg | 0.00 kg | 0.00 kg | 98.5% |
+| A18 | Single banana | 4 d | 1901 | 0.00 kg | 0.00 kg | 0.00 kg | 96.6% |
+| A19 | Cheese stick | 30 d | 2615 | 0.00 kg | 0.00 kg | 0.00 kg | 97.5% |
+| A20 | Boiled egg | 7 d | 1639 | 0.00 kg | 0.00 kg | 0.00 kg | 96.6% |
+| B06 | Chocolate brownie | 5 d | 954 | 0.00 kg | 0.00 kg | 0.00 kg | 97.3% |
+| B07 | Seasonal fruit cake | 4 d | 589 | 0.00 kg | 0.32 kg | 0.00 kg | 95.2% |
+| B10 | Tomato soup 350 ml | 5 d | 866 | 0.00 kg | 0.00 kg | 0.00 kg | 96.0% |
+| B12 | Cold brew bottle | 7 d | 2071 | 0.00 kg | 0.00 kg | 0.00 kg | 97.5% |
+| B13 | Oat milk 1 L | 14 d | 536 | 0.00 kg | 0.00 kg | 0.00 kg | 97.4% |
+| B16 | Cookie (2 pc) | 14 d | 1784 | 0.00 kg | 0.00 kg | 0.00 kg | 97.2% |
+| B17 | Matcha latte bottle | 7 d | 1198 | 0.00 kg | 0.00 kg | 0.00 kg | 98.2% |
+| C08 | Castella 500 g | 5 d | 586 | 0.00 kg | 0.00 kg | 0.00 kg | 97.1% |
+| C11 | Cheese tart | 3 d | 1383 | 0.00 kg | 0.00 kg | 0.00 kg | 97.5% |
 | C12 | Butter cookie box | 21 d | 957 | 0.00 kg | 0.00 kg | 0.00 kg | 96.8% |
-| C13 | Milk 1 L | 10 d | 1123 | 0.00 kg | 0.00 kg | 0.00 kg | 97.0% |
-| C14 | Yuja tea jar 200 g | 60 d | 399 | 0.00 kg | 0.00 kg | 0.00 kg | 96.0% |
-| C15 | Sweet potato latte mix | 90 d | 484 | 0.00 kg | 0.00 kg | 0.00 kg | 96.9% |
-| C20 | Milk pudding jar | 4 d | 1082 | 0.00 kg | 0.00 kg | 0.00 kg | 97.3% |
+| C13 | Milk 1 L | 10 d | 1123 | 0.00 kg | 0.00 kg | 0.00 kg | 96.7% |
+| C14 | Yuja tea jar 200 g | 60 d | 399 | 0.00 kg | 0.00 kg | 0.00 kg | 96.7% |
+| C15 | Sweet potato latte mix | 90 d | 484 | 0.00 kg | 0.00 kg | 0.00 kg | 98.4% |
+| C20 | Milk pudding jar | 4 d | 1082 | 0.00 kg | 0.00 kg | 0.00 kg | 97.1% |
 
 ## Notes
 

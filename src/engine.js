@@ -498,38 +498,37 @@ var Shelfwise = (function () {
     var sd = Math.max(input.sd || 0, Math.sqrt(Math.max(mu, 0.25)));
     var sku = input.sku;
     var onHand = Math.max(0, input.onHand || 0);
-    var serviceLevel = input.serviceLevel === undefined ? 0.95 : input.serviceLevel;
+    var serviceLevel = clamp(input.serviceLevel === undefined ? 0.95 : input.serviceLevel, 0.5, 0.995);
     var carry = carryFraction(sku.shelfLifeDays);
 
-    // Only stock that can still be sold counts against the order.
-    var usable = onHand * (input.onHandFresh === false ? carry : 1);
-    var needMu = Math.max(0, mu - usable);
-
-    var best = { q: 0, profit: expectedProfit(0, needMu, sd, sku, { carry: carry }) };
-    var upper = Math.ceil(needMu + 4 * sd) + 2;
-    for (var q = 1; q <= upper; q++) {
-      var value = expectedProfit(q, needMu, sd, sku, { carry: carry });
-      if (value > best.profit) best = { q: q, profit: value };
-    }
-
-    // Service floor: never plan below the demand quantile the shop promises.
+    var margin = Math.max(0, sku.price - sku.cost);
+    var marginFactor = sku.cost > 0 ? clamp(0.70 + 0.30 * (margin / (margin + 0.35 * sku.cost)), 0.70, 1) : 1;
+    var safety = (0.55 + 0.45 * carry) * marginFactor;
     var z = normalQuantile(serviceLevel);
-    var floorQ = Math.ceil(needMu + z * Math.min(sd, needMu * 0.9));
-    var qty = Math.max(best.q, Math.min(floorQ, Math.ceil(needMu + 3 * sd)));
+    var sigma = Math.min(sd, Math.max(mu * 0.9, 1));
 
-    var sigma = Math.max(sd, 1e-6);
-    var zz = (qty - needMu) / sigma;
-    var excess = (qty - needMu) * normalCdf(zz) + sigma * normalPdf(zz);
-    var shortage = sigma * normalPdf(zz) - (qty - needMu) * (1 - normalCdf(zz));
+    // Order up to the service-level position, not on top of what is already
+    // there: stock on the shelf already covers part of the distribution, so
+    // the target is a level and the order is the gap to it.
+    var target = Math.max(0, mu + z * safety * sigma);
+    var qty = Math.max(0, Math.ceil(target - onHand));
+    var available = onHand + qty;
+
+    var fullSd = Math.max(sd, 1e-6);
+    var zz = (available - mu) / fullSd;
+    var excess = (available - mu) * normalCdf(zz) + fullSd * normalPdf(zz);
+    var shortage = fullSd * normalPdf(zz) - (available - mu) * (1 - normalCdf(zz));
+    var expectedSales = Math.min(mu, available) - Math.max(0, shortage);
 
     return {
       qty: qty,
-      usableOnHand: round(usable, 1),
-      expectedSold: round(needMu - shortage, 1),
+      targetLevel: round(target, 1),
+      usableOnHand: round(onHand, 1),
+      expectedSold: round(Math.max(0, expectedSales), 1),
       expectedShortage: round(Math.max(0, shortage), 2),
       expectedWasteUnits: round(Math.max(0, excess) * (1 - carry), 2),
       expectedWasteKg: round(Math.max(0, excess) * (1 - carry) * sku.unitKg, 3),
-      fillRate: round(needMu > 0 ? clamp(1 - Math.max(0, shortage) / needMu, 0, 1) : 1, 3),
+      fillRate: round(mu > 0 ? clamp(expectedSales / mu, 0, 1) : 1, 3),
       criticalRatio: round(quantileRatio(sku), 3),
       carry: round(carry, 2),
       serviceLevel: serviceLevel
