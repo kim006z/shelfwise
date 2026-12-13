@@ -13,7 +13,7 @@
 
   var S = window.Shelfwise;
   var LEVELS = [0.90, 0.95, 0.97];
-  var ASSET_VERSION = '20261214h';   // bump with the asset query string in index.html
+  var ASSET_VERSION = '20261214i';   // bump with the asset query string in index.html
 
   var state = {
     view: 'today',
@@ -305,24 +305,29 @@
   /* ---------------------------------------------------------------- RESCUE */
 
   function rescueItems() {
-    var skus = storeSkus();
+    // Tonight's shelf, projected from tomorrow's plan: what arrives in the
+    // morning minus what the forecast says will sell, plus what is already on
+    // the shelf. A batch only enters the queue if it will not clear.
+    var plan = currentPlan();
     var items = [];
-    skus.forEach(function (sku) {
-      var row = benchSku(sku.id);
-      if (!row || !row.remaining || row.remaining < 1) return;
+    plan.orders.forEach(function (order) {
+      var sku = order.sku;
       if (sku.shelfLifeDays > 3) return;
-      var units = Math.round(row.remaining);
-      var hoursLeft = 6;                                  // the evening trade left in the day
+      var morning = order.onHand + order.qty;
+      var leftover = Math.max(0, Math.round(morning - order.forecast));
+      if (leftover < 1) return;
+      var row = benchSku(sku.id);
+      var dailyRate = row ? row.demand / Math.max(1, state.bench.headline.days) : order.forecast;
+      var hoursLeft = 6;
       var daysLeft = Math.max(0, sku.shelfLifeDays - 1);
-      var dailyRate = row.demand / Math.max(1, state.bench.headline.days);
-      var eveningRate = Math.max(0.03, (dailyRate / 13) * 0.55);   // evening traffic is thinner
+      var eveningRate = Math.max(0.03, (dailyRate / 13) * 0.55);
       var lambda = eveningRate * (hoursLeft + daysLeft * 8);
-      var odds = S.sellThrough(units, lambda);
+      var odds = S.sellThrough(leftover, lambda);
       var ladder = S.markdownLadder({
-        units: units, hoursLeft: hoursLeft, hoursToExpiry: Math.max(4, daysLeft * 12 + hoursLeft),
+        units: leftover, hoursLeft: hoursLeft, hoursToExpiry: Math.max(4, daysLeft * 12 + hoursLeft),
         price: sku.price, demandPerHour: eveningRate
       });
-      var atRisk = Math.round(odds.expectedLeftover);
+      var atRisk = Math.max(1, Math.round(odds.expectedLeftover));
       var verdict = S.donationCheck({
         sku: sku,
         batch: { units: atRisk, daysLeft: daysLeft, tempC: sku.storage === 'chilled' ? 4 : 20, sealed: true },
@@ -330,7 +335,7 @@
         kg: atRisk * sku.unitKg
       });
       items.push({
-        sku: sku, units: units, kg: units * sku.unitKg, ladder: ladder, verdict: verdict,
+        sku: sku, units: leftover, kg: leftover * sku.unitKg, ladder: ladder, verdict: verdict,
         odds: odds, residual: atRisk, daysLeft: daysLeft
       });
     });
@@ -346,8 +351,8 @@
 
     var stats = $('#rescue-stats');
     stats.innerHTML = '';
-    stats.appendChild(statCard('warn', 'Expiring within 48 h', kg(totalKg),
-      items.length + ' products · ' + atRiskUnits + ' units expected to be left over'));
+    stats.appendChild(statCard('warn', 'At risk tonight', kg(totalKg),
+      items.length + ' batches · ' + atRiskUnits + ' units expected to be left over'));
     stats.appendChild(statCard('good', 'Recoverable through markdown', won(recoverable), 'at the ladder prices below'));
     stats.appendChild(statCard('', 'Eligible for the food bank', kg(donateKg),
       donateKg >= 0.4 ? Math.floor(donateKg / 0.4) + ' meals' : 'cold chain or shelf life says no'));
@@ -367,7 +372,8 @@
         Math.round(item.odds.pSellOut * 100) + '% sell-through'));
       head.appendChild(el('span', 'chip', item.units + ' units · ' + kg(item.kg)));
       left.appendChild(head);
-      left.appendChild(el('p', 'reason', item.sku.id + ' · ' + item.sku.category + ' · cost ' + won(item.sku.cost) + ' · shelf price ' + won(item.sku.price)));
+      left.appendChild(el('p', 'reason', 'projected at 18:00 · ' + item.sku.id + ' · ' + item.sku.category +
+        ' · cost ' + won(item.sku.cost) + ' · shelf price ' + won(item.sku.price)));
 
       var ladder = el('div', 'ladder');
       item.ladder.steps.forEach(function (step, i) {
