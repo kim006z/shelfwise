@@ -75,6 +75,42 @@ var Shelfwise = (function () {
     return 0.5 * (1 + sign * y);
   }
 
+  /** Poisson CDF: P(X ≤ k) for X ~ Poisson(lambda). */
+  function poissonCdf(k, lambda) {
+    if (k < 0) return 0;
+    if (lambda <= 0) return 1;
+    var term = Math.exp(-lambda), total = term;
+    for (var i = 1; i <= k; i++) {
+      term *= lambda / i;
+      total += term;
+      if (term < 1e-12 && i > lambda) break;
+    }
+    return clamp(total, 0, 1);
+  }
+
+  /**
+   * The chance this batch sells out in the hours it has left, and what is
+   * expected to remain if it does not. Demand over a short window is well
+   * modelled as Poisson with mean = traffic per hour × hours left.
+   */
+  function sellThrough(units, lambda) {
+    var u = Math.max(0, Math.round(units));
+    if (u === 0) return { pSellOut: 1, expectedLeftover: 0, lambda: round(lambda, 2) };
+    var pSellOut = 1 - poissonCdf(u - 1, lambda);
+    var expectedLeftover = 0;
+    for (var k = 0; k < u; k++) {
+      var prob = Math.exp(-lambda) * Math.pow(lambda, k) / factorial(k);
+      expectedLeftover += prob * (u - k);
+    }
+    return { pSellOut: round(pSellOut, 3), expectedLeftover: round(expectedLeftover, 2), lambda: round(lambda, 2) };
+  }
+
+  function factorial(n) {
+    var out = 1;
+    for (var i = 2; i <= n; i++) out *= i;
+    return out;
+  }
+
   /** Inverse standard normal CDF (Acklam's rational approximation, |err|<1e-9). */
   function normalQuantile(p) {
     if (p <= 0) return -Infinity;
@@ -1058,6 +1094,7 @@ var Shelfwise = (function () {
     // numbers
     sum: sum, mean: mean, stdev: stdev, quantile: quantile, clamp: clamp, round: round,
     normalCdf: normalCdf, normalPdf: normalPdf, normalQuantile: normalQuantile,
+    poissonCdf: poissonCdf, sellThrough: sellThrough,
     // demand
     weekdayFactors: weekdayFactors, classify: classify,
     // forecast

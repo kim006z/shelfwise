@@ -13,7 +13,7 @@
 
   var S = window.Shelfwise;
   var LEVELS = [0.90, 0.95, 0.97];
-  var ASSET_VERSION = '20261214d';   // bump with the asset query string in index.html
+  var ASSET_VERSION = '20261214e';   // bump with the asset query string in index.html
 
   var state = {
     view: 'today',
@@ -312,26 +312,29 @@
       if (!row || !row.remaining || row.remaining < 1) return;
       if (sku.shelfLifeDays > 3) return;
       var units = Math.round(row.remaining);
-      var hoursLeft = 8;
+      var hoursLeft = 6;                                  // the evening trade left in the day
       var daysLeft = Math.max(0, sku.shelfLifeDays - 1);
-      var demandPerHour = Math.max(0.05, (row.demand / Math.max(1, state.bench.headline.days)) / 13);
+      var dailyRate = row.demand / Math.max(1, state.bench.headline.days);
+      var eveningRate = Math.max(0.03, (dailyRate / 13) * 0.55);   // evening traffic is thinner
+      var lambda = eveningRate * (hoursLeft + daysLeft * 8);
+      var odds = S.sellThrough(units, lambda);
       var ladder = S.markdownLadder({
         units: units, hoursLeft: hoursLeft, hoursToExpiry: Math.max(4, daysLeft * 12 + hoursLeft),
-        price: sku.price, demandPerHour: demandPerHour
+        price: sku.price, demandPerHour: eveningRate
       });
-      var residual = Math.max(0, Math.round(units - ladder.unitsCovered));
+      var atRisk = Math.round(odds.expectedLeftover);
       var verdict = S.donationCheck({
         sku: sku,
-        batch: { units: residual, daysLeft: daysLeft, tempC: sku.storage === 'chilled' ? 4 : 20, sealed: true },
+        batch: { units: atRisk, daysLeft: daysLeft, tempC: sku.storage === 'chilled' ? 4 : 20, sealed: true },
         centre: { capacityKg: 40, collectsAt: 18 },
-        kg: residual * sku.unitKg
+        kg: atRisk * sku.unitKg
       });
       items.push({
         sku: sku, units: units, kg: units * sku.unitKg, ladder: ladder, verdict: verdict,
-        residual: residual, daysLeft: daysLeft
+        odds: odds, residual: atRisk, daysLeft: daysLeft
       });
     });
-    return items.sort(function (a, b) { return b.kg - a.kg; });
+    return items.sort(function (a, b) { return (a.odds.pSellOut - b.odds.pSellOut); });
   }
 
   function renderRescue() {
@@ -339,10 +342,12 @@
     var totalKg = items.reduce(function (a, i) { return a + i.kg; }, 0);
     var recoverable = items.reduce(function (a, i) { return a + i.ladder.revenue; }, 0);
     var donateKg = items.reduce(function (a, i) { return a + (i.verdict.eligible && i.residual > 0 ? i.verdict.kg : 0); }, 0);
+    var atRiskUnits = items.reduce(function (a, i) { return a + i.residual; }, 0);
 
     var stats = $('#rescue-stats');
     stats.innerHTML = '';
-    stats.appendChild(statCard('warn', 'Expiring within 48 h', kg(totalKg), items.length + ' products on the shelf'));
+    stats.appendChild(statCard('warn', 'Expiring within 48 h', kg(totalKg),
+      items.length + ' products · ' + atRiskUnits + ' units expected to be left over'));
     stats.appendChild(statCard('good', 'Recoverable through markdown', won(recoverable), 'at the ladder prices below'));
     stats.appendChild(statCard('', 'Eligible for the food bank', kg(donateKg), donateKg > 0 ? Math.floor(donateKg / 0.4) + ' meals' : 'cold chain or shelf life says no'));
 
@@ -357,6 +362,8 @@
       head.appendChild(h4);
       head.appendChild(el('span', 'chip' + (item.daysLeft >= 1 ? ' amber' : ' red'),
         item.daysLeft >= 1 ? item.daysLeft + (item.daysLeft === 1 ? ' day left' : ' days left') : 'last hours'));
+      head.appendChild(el('span', 'chip' + (item.odds.pSellOut > 0.6 ? ' green' : (item.odds.pSellOut > 0.3 ? ' amber' : ' red')),
+        Math.round(item.odds.pSellOut * 100) + '% sell-through'));
       head.appendChild(el('span', 'chip', item.units + ' units · ' + kg(item.kg)));
       left.appendChild(head);
       left.appendChild(el('p', 'reason', item.sku.id + ' · ' + item.sku.category + ' · cost ' + won(item.sku.cost) + ' · shelf price ' + won(item.sku.price)));
@@ -374,9 +381,10 @@
       var right = el('div');
       var verdict = el('div', 'verdict' + (item.verdict.eligible ? '' : ' no'));
       var headline;
-      if (item.residual < 1) headline = 'Nothing left over — the ladder clears it';
+      if (item.odds.pSellOut > 0.6) headline = 'On track — ' + Math.round(item.odds.pSellOut * 100) + '% chance it clears at full price';
+      else if (item.residual < 1) headline = 'Thin risk — ' + item.odds.expectedLeftover.toFixed(1) + ' units expected over';
       else if (item.verdict.eligible) headline = 'Food bank: yes, ' + kg(item.verdict.kg) + ' tonight';
-      else headline = 'Food bank: no';
+      else headline = 'Food bank: no, markdown only';
       verdict.appendChild(el('b', null, headline));
       if (item.residual >= 1 && !item.verdict.eligible) {
         var ul = el('ul');
@@ -386,8 +394,8 @@
         verdict.appendChild(el('p', 'reason', Math.round(item.residual) + ' units can go on tonight’s collection.'));
       }
       right.appendChild(verdict);
-      var fill = el('p', 'reason', 'Markdown recovers ' + pct(item.ladder.recoveryRate, 0) + ' of full price; ' +
-        (item.ladder.leftoverUnits > 0 ? item.ladder.leftoverUnits + ' units still at risk' : 'nothing left at risk') + '.');
+      var fill = el('p', 'reason', 'Expected leftover ' + item.odds.expectedLeftover.toFixed(1) + ' units · ' +
+        'markdown recovers ' + pct(item.ladder.recoveryRate, 0) + ' of full price.');
       right.appendChild(fill);
 
       card.appendChild(left);

@@ -58,6 +58,20 @@
   test('normalCdf at 1.645 is about 0.95', function () { close(C.normalCdf(1.645), 0.95, 0.001); });
   test('normalCdf is symmetric', function () { close(C.normalCdf(-1.2) + C.normalCdf(1.2), 1, 1e-6); });
   test('normalPdf peaks at zero', function () { close(C.normalPdf(0), 0.3989, 0.0001); });
+  test('Poisson CDF matches the textbook value at the mean', function () {
+    close(C.poissonCdf(3, 3), 0.6472, 0.001);
+  });
+  test('Poisson CDF is one past the tail', function () { close(C.poissonCdf(40, 3), 1, 1e-6); });
+  test('sell-through rises when traffic is stronger', function () {
+    var weak = C.sellThrough(6, 2), strong = C.sellThrough(6, 9);
+    ok(strong.pSellOut > weak.pSellOut + 0.2, 'strong ' + strong.pSellOut + ' vs weak ' + weak.pSellOut);
+  });
+  test('sell-through of zero stock is certain', function () {
+    eq(C.sellThrough(0, 3).pSellOut, 1);
+  });
+  test('expected leftover falls as traffic rises', function () {
+    ok(C.sellThrough(8, 8).expectedLeftover < C.sellThrough(8, 2).expectedLeftover);
+  });
   test('normalQuantile inverts the CDF at 95%', function () { close(C.normalQuantile(0.95), 1.6449, 0.001); });
   test('normalQuantile is symmetric around 0.5', function () { close(C.normalQuantile(0.10) + C.normalQuantile(0.90), 0, 1e-6); });
   test('normalQuantile at the centre is zero', function () { close(C.normalQuantile(0.5), 0, 1e-6); });
